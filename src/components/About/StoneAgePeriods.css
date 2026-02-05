@@ -1,0 +1,223 @@
+/* StoneAgePeriods.css */
+.stone-age-periods {
+  padding: 80px 40px;
+  background: linear-gradient(to bottom, #896336,#391910 , #2B0B00 );
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 900px;
+}
+
+.header-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #1a0a06;
+  background: rgba(43, 19, 12, 0.4);
+  border-radius: 50%;
+  margin: 0 auto 30px;
+}
+
+.section-title {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 32px;
+  color: #fbc680;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-description {
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #ffffff;
+  font-weight: 500;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.periods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 20px;
+  width: 100%;
+  max-width: 1300px;
+  justify-content: center;
+}
+
+.period-card {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px; /* Slightly rounded for premium feel */
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.period-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  /* padding: 30px; */
+  text-align: center;
+}
+
+/* Default Face Styles */
+.default-face {
+  background: #2b130c; 
+  z-index: 2;
+}
+
+.face-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-image-container {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background: #1a0a06;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(194, 144, 86, 0.3);
+}
+
+.mini-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.period-id {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 32px;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.period-name {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 24px;
+  color: #ffffff;
+  margin: 5px 0;
+  text-transform: uppercase;
+}
+
+.period-year {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Hover Face Styles */
+.hover-face {
+  background: #8b6336; 
+  z-index: 1;
+  opacity: 0;
+}
+
+.hover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.hover-period-id {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 24px;
+  color: #fbc680;
+  margin-bottom: 5px;
+}
+
+.hover-subtitle {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #fbc680;
+  padding-bottom: 5px;
+}
+
+.hover-description {
+  max-width: 90%;
+}
+
+.hover-description p {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+}
+
+/* Hover Interaction */
+.period-card:hover .default-face {
+  opacity: 0;
+  z-index: 1;
+}
+
+.period-card:hover .hover-face {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .periods-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .periods-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    gap: 30px;
+    padding: 0 20px;
+  }
+  
+  .period-card {
+    height: auto;
+  }
+}

@@ -1,0 +1,70 @@
+/* Main Home Container */
+.home-container {
+  position: relative;
+  overflow: hidden;
+  background: #2B0B00;
+  height: auto;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Clip Path Section */
+.clip-section {
+  position: relative;
+  width: 100%;
+  /* Use aspect-ratio to maintain proportion without fixed pixel height */
+  /* Calculate aspect ratio from original: 1676px height / typical width */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clip-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.floating-image {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  z-index: 10;
+  /* Ensure it doesn't get too big on very large screens */
+  max-width: 800px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .floating-image {
+    width: 60%;
+    top: 55%;
+  }
+}
+
+@media (max-width: 768px) {
+  .clip-section {
+    min-height: 60vh; /* Adjust height for mobile */
+  }
+
+  .floating-image {
+    width: 80%;
+    top: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .clip-section {
+    min-height: 50vh;
+  }
+
+  .floating-image {
+    width: 90%;
+  }
+}

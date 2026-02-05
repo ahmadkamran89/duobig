@@ -1,0 +1,142 @@
+/* OurApproach.css */
+.our-approach {
+  padding: 50px 40px;
+  background: linear-gradient(180deg, #2B0B00 0%, #1a0a06 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.approach-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.approach-title {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 32px;
+  color: #fbc680;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.title-underline {
+  width: 100px;
+  height: 2px;
+  background: #c29056;
+  margin: 0 auto;
+}
+
+.approach-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  flex-wrap: wrap;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s ease;
+}
+
+.step-item:hover {
+  transform: translateY(-5px);
+}
+
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c29056;
+}
+
+.approach-icon-svg {
+  width: 20px;
+  height: 20px;
+  color: #fbc680;
+}
+
+.step-box {
+  background: #a17640;
+  padding: 15px 30px;
+  border-radius: 12px;
+  min-width: 200px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.step-text {
+  font-family: "Protest Guerrilla", sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 60px; /* Aligned with the box */
+}
+
+.connector-arrow {
+  font-size: 32px;
+  color: #ffffff;
+  font-family: serif;
+}
+
+.scroll-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 100px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(194, 144, 86, 0.2);
+  border-radius: 50%;
+}
+
+.dot.active {
+  background: #c29056;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .approach-steps {
+    gap: 30px;
+  }
+  
+  .connector {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .approach-steps {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .step-box {
+    width: 280px;
+  }
+
+  .scroll-indicator {
+    margin-top: 60px;
+  }
+}

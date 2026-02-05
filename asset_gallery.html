@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Asset Gallery</title>
+    <style>
+      body {
+        background: #333;
+        color: white;
+        font-family: sans-serif;
+      }
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+      }
+      .item {
+        border: 1px solid #555;
+        padding: 10px;
+        text-align: center;
+        max-width: 250px;
+      }
+      img {
+        max-width: 200px;
+        max-height: 200px;
+        display: block;
+        margin: 0 auto 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Asset Gallery</h1>
+    <div class="gallery" id="gallery"></div>
+    <script>
+      const images = [
+        "assets/images/1.png",
+        "assets/images/1_1.png",
+        "assets/images/2.png",
+        "assets/images/2_1.png",
+        "assets/images/3.png",
+        "assets/images/4.png",
+        "assets/images/57.png",
+        "assets/images/7.png",
+        "assets/images/8.png",
+        "assets/images/avatar.png",
+        "assets/images/heading2.png",
+        "assets/images/rectangle_74.png",
+        "assets/images/rectangle_78.png",
+        "assets/images/rectangle_81.png",
+        "assets/images/rectangle_82.png",
+        "assets/images/rectangle_83.png",
+        "assets/images/rectangle_85.png",
+        "assets/images/rectangle_86.png",
+        "assets/images/rectangle_87.png",
+        "assets/images/rectangle_88.png",
+        "assets/images/rectangle_89.png",
+        "assets/images/rectangle_90.png",
+        "assets/images/rectangle_91.png",
+        "assets/images/rectangle_92.png",
+        "assets/images/rectangle_93.png",
+        "assets/images/rectangle_94.png",
+        "assets/images/rectangle_95.png",
+      ];
+      const container = document.getElementById("gallery");
+      images.forEach((src) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `<img src="${src}" alt="${src}"><div>${src}</div>`;
+        container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>

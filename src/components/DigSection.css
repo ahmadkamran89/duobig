@@ -1,0 +1,201 @@
+.dig-section {
+  background-color: #7b5b3b; /* Premium warm brown */
+  padding: 100px 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.dig-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  gap: 100px; /* Increased gap for a more airy feel */
+  align-items: center;
+}
+
+.dig-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.dig-title {
+  font-family: 'Franklin Gothic Heavy', sans-serif;
+  font-size: 52px;
+  color: #ffffff;
+  margin-bottom: 50px;
+  position: relative;
+  width: fit-content;
+}
+
+.dig-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 80%;
+  height: 4px;
+  background-color: #cf985d;
+  border-radius: 2px;
+}
+
+.dig-text {
+  margin-bottom: 50px;
+}
+
+.dig-text p {
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-weight: 700;
+  max-width: 600px;
+  color: #ffffff;
+}
+
+/* Carousel Side */
+.dig-right {
+  flex: 1.5;
+  height: 500px; /* Kept fixed height for stability */
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dig-carousel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  gap: 15px;
+}
+
+.dig-slide {
+  position: relative;
+  height: 100%;
+  flex: 1; /* Default collapsed state */
+  border-radius: 40px;
+  overflow: hidden;
+  transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.dig-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.dig-slide.active {
+  flex: 3.5; /* Expanded state */
+}
+
+/* Optional: Slight zoom on active image */
+.dig-slide.active img {
+  transform: scale(1.05);
+}
+
+/* Pill-shaped button */
+.read-more-btn {
+  background-color: #cf985d;
+  color: #271410;
+  border: none;
+  padding: 16px 45px;
+  font-family: 'Franklin Gothic Heavy', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  border-radius: 20px; /* Pill shape matches mockup */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.read-more-btn:hover {
+  background-color: #e0ac6e;
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.read-more-btn .arrow {
+  font-size: 32px;
+}
+
+@media (max-width: 1200px) {
+  .dig-section {
+    padding: 60px 40px;
+    height: auto;
+  }
+
+  .dig-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 60px;
+    padding: 20px 0;
+  }
+  
+  .dig-left {
+    align-items: center;
+    width: 100%;
+  }
+
+  .dig-title {
+    width: auto;
+  }
+  
+  .dig-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .dig-right {
+    width: 100%;
+    height: 450px;
+    flex: none; /* Reset flex grow/shrink */
+  }
+}
+
+@media (max-width: 768px) {
+  .dig-section {
+    padding: 40px 20px;
+  }
+
+  .dig-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  .dig-text p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .dig-right {
+    height: 400px;
+  }
+
+  .read-more-btn {
+    padding: 12px 30px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dig-right {
+    height: 350px;
+  }
+  
+  /* On very small screens, make active slide less dominant to avoid squishing others */
+  .dig-slide.active {
+    flex: 2.5; 
+  }
+}

@@ -1,0 +1,251 @@
+.story-section {
+  position: relative;
+  background: radial-gradient(circle at top, #3e2015 0%, #2b130c 100%); /* Premium spotlight effect */
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  color: #ffffff;
+  z-index: 5;
+  clip-path: ellipse(150% 100% at 50% 50%);
+}
+
+.story-content {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.story-title {
+  font-family: 'Franklin Gothic Heavy', sans-serif;
+  font-size: 56px; /* Slightly larger */
+  /* Gold gradient text */
+  background: linear-gradient(to bottom, #f0c98f, #cf985d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.story-description {
+  max-width: 800px;
+  margin-bottom: 50px;
+}
+
+.story-description p {
+  font-family: 'Inter', sans-serif; /* Cleaner font for body text */
+  font-size: 19px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: #e6dacd; /* Warm white/beige for better readability on brown */
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.story-carousel-container {
+  width: 100%;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+  background: #2b130c;
+}
+
+.story-carousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.carousel-slide {
+  position: absolute;
+  width: 300px;
+  height: 350px;
+  border-radius: 0px; 
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Default state */
+  opacity: 0; 
+  transform: translateX(-50%) scale(0.8);
+  z-index: 1;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Center Slide (Recessed/Narrow) */
+.carousel-slide.active {
+  position: relative;
+  width: 500px; 
+  height: 400px; /* Base height */
+  opacity: 1;
+  transform: translateX(0) scale(0.8); /* Significantly smaller to create curve dip */
+  filter: brightness(1); /* Full brightness as per image */
+  z-index: 5; 
+  margin: 0 -40px; /* Negative margin to pull sides in */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Subtle shadow */
+}
+
+/* Side Slides (Prominent/Big) */
+.carousel-slide.prev {
+  left: 5%; /* Moving closer to center */
+  transform: translateX(0) scale(1.1); /* Taller/Bigger */
+  opacity: 1;
+  z-index: 10; 
+  filter: brightness(1);
+}
+
+.carousel-slide.next {
+  right: 5%; /* Moving closer to center */
+  transform: translateX(0) scale(1.1); /* Taller/Bigger */
+  opacity: 1;
+  z-index: 10;
+  filter: brightness(1);
+}
+
+/* Enhance responsiveness for this tighter layout */
+@media (max-width: 1024px) {
+  .carousel-slide.active {
+    width: 400px;
+    margin: 0 -20px;
+  }
+  .carousel-slide.prev, .carousel-slide.next {
+    transform: translateX(0) scale(1.05);
+  }
+}
+
+/* Buttons */
+/* Buttons */
+.read-more-btn {
+  background: linear-gradient(135deg, #cf985d 0%, #b8864d 100%);
+  color: #2b130c;
+  border: none;
+  padding: 14px 40px;
+  font-family: 'Franklin Gothic Heavy', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  border-radius: 50px; /* Full pill shape */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-top: 30px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.read-more-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.read-more-btn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 15px 30px rgba(207, 152, 93, 0.4); /* Glow effect */
+  color: #1a0b06;
+}
+
+.read-more-btn:hover::before {
+  left: 100%; /* Shine swipe effect */
+}
+
+.read-more-btn .arrow {
+  font-size: 28px;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .story-title {
+    font-size: 36px;
+  }
+  
+  .carousel-slide {
+    width: 250px;
+    height: 300px;
+  }
+  
+  .carousel-slide.active {
+    width: 400px;
+    height: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-section {
+    padding: 60px 20px;
+    clip-path: none; /* Simplify for mobile */
+  }
+
+  .story-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .story-description p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .story-carousel-container {
+    height: 300px;
+  }
+  
+  .carousel-slide {
+    width: 120px;
+    height: 180px;
+  }
+  
+  .carousel-slide.active {
+    width: 200px;
+    height: 240px;
+    margin: 0 10px;
+  }
+
+  .carousel-slide.prev { left: 0; }
+  .carousel-slide.next { right: 0; }
+
+  .read-more-btn {
+    padding: 10px 25px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-carousel-container {
+    height: 250px;
+  }
+
+  .carousel-slide {
+    width: 100px;
+    height: 150px;
+  }
+
+  .carousel-slide.active {
+    width: 160px;
+    height: 200px;
+  }
+}
